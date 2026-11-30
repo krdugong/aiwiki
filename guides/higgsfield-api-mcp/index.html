@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>힉스필드 API·MCP 사용법 2026 — API 키 발급, API 가격, 클로드 연결, MCP 오류 | AI위키</title>
+<meta name="description" content="힉스필드 API와 MCP 차이부터 정리합니다. API 키 발급 순서, API 가격(초당·장당 종량제), 파이썬 SDK, 클로드·챗GPT에 힉스필드 MCP 연결하는 법, 클로드 코드용 CLI, 요금과 크레딧, 자주 나는 MCP 오류까지 공식 문서 기준입니다.">
+<link rel="canonical" href="https://aiwiki.kr/guides/higgsfield-api-mcp/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI위키">
+<meta property="og:title" content="힉스필드 API·MCP 사용법 2026 — API 키 발급, API 가격, 클로드 연결, MCP 오류">
+<meta property="og:description" content="힉스필드 API와 MCP 차이부터 정리합니다. API 키 발급 순서, API 가격(초당·장당 종량제), 파이썬 SDK, 클로드·챗GPT에 힉스필드 MCP 연결하는 법, 클로드 코드용 CLI, 요금과 크레딧, 자주 나는 MCP 오류까지 공식 문서 기준입니다.">
+<meta property="og:url" content="https://aiwiki.kr/guides/higgsfield-api-mcp/">
+<meta property="og:image" content="https://aiwiki.kr/og/guides/higgsfield-api-mcp.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-01T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20dc5542">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://aiwiki.kr/guides/higgsfield-api-mcp/#article",
+   "headline": "힉스필드 API·MCP 사용법 2026 — API 키 발급, API 가격, 클로드 연결, MCP 오류",
+   "description": "힉스필드 API와 MCP 차이부터 정리합니다. API 키 발급 순서, API 가격(초당·장당 종량제), 파이썬 SDK, 클로드·챗GPT에 힉스필드 MCP 연결하는 법, 클로드 코드용 CLI, 요금과 크레딧, 자주 나는 MCP 오류까지 공식 문서 기준입니다.",
+   "inLanguage": "ko-KR",
+   "datePublished": "2026-12-01T09:00:00+09:00",
+   "dateModified": "2026-12-01T09:00:00+09:00",
+   "author": {
+    "@type": "Person",
+    "name": "AI위키 에디터",
+    "url": "https://aiwiki.kr/about/"
+   },
+   "publisher": {
+    "@id": "https://aiwiki.kr/#org"
+   },
+   "image": "https://aiwiki.kr/og/guides/higgsfield-api-mcp.jpg",
+   "mainEntityOfPage": "https://aiwiki.kr/guides/higgsfield-api-mcp/",
+   "keywords": "힉스필드 api, 힉스필드 mcp, 힉스필드 api 가격, 힉스필드 api 비용, 힉스필드 api key, 힉스필드 api키, 힉스필드 api 사용법, 힉스필드 api 연결, 힉스필드 API MCP 비교, 힉스필드 api 클로드, 클로드 힉스필드, 클로드 힉스필드 사용법, 클로드 힉스필드 가격, 힉스필드 mcp 연결, 힉스필드 cli, higgsfield api, higgsfield mcp"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "홈",
+     "item": "https://aiwiki.kr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "사용법",
+     "item": "https://aiwiki.kr/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "힉스필드 API·MCP 사용법 — API 키 발급과 가격, 클로드·챗GPT 연결, CLI, 무엇을 써야 하나",
+     "item": "https://aiwiki.kr/guides/higgsfield-api-mcp/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "힉스필드 API 키는 어디서 받나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "힉스필드 웹사이트가 아니라 개발자 콘솔(Open Higgsfield)에서 가입하고 잔액을 충전한 뒤 만듭니다. 키는 한 번만 표시되니 바로 저장하세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "힉스필드 구독 크레딧으로 API를 쓸 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. API는 구독과 별개인 달러 잔액 종량제입니다. 구독 크레딧은 웹사이트와 MCP·CLI에서만 씁니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "클로드로 힉스필드를 쓰면 무제한 모델이 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "안 됩니다. 무제한 모델과 무료 생성은 웹사이트에서만 적용되고, MCP·CLI로 만든 생성은 항상 크레딧이 차감됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "힉스필드 MCP는 무료인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "연결 자체는 무료지만 힉스필드 유료 구독이 있어야 쓸 수 있습니다. 신규 대상자에게는 3일 무료 체험이 열려 있고, 해지하지 않으면 자동 갱신됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "API는 비싼가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "영상은 초당 약 $0.04~$0.13 수준(모델별)입니다. 가끔 만드는 개인이라면 웹 구독이 더 경제적이고, 대량 자동화나 서비스 연동이라면 API가 맞습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- HEAD_EXTRAS:START -->
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0071e3">
+<link rel="alternate" type="application/rss+xml" title="AI위키 RSS" href="https://aiwiki.kr/feed.xml">
+<meta name="naver-site-verification" content="59a08c50500627f492a4c0506413f94299c81926">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-01FPZZN65L"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-01FPZZN65L");</script>
+<script src="//wcs.pstatic.net/wcslog.js"></script><script>if(!wcs_add)var wcs_add={};wcs_add["wa"]="1d5740855915c00";if(window.wcs){wcs_do();}</script>
+<!-- HEAD_EXTRAS:END -->
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">AI위키</a>
+    <nav aria-label="주요 메뉴">
+      <ul>
+        <li><a href="/tools/">도구</a></li>
+        <li><a href="/compare/">비교</a></li>
+        <li><a href="/guides/">사용법</a></li>
+        <li><a href="/category/voice/">음성</a></li>
+        <li><a href="/category/video/">영상</a></li>
+        <li><a href="/category/image/">이미지</a></li>
+        <li><a href="/news/">뉴스</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap wide">
+  <nav class="breadcrumb" aria-label="경로">
+    <ol><li><a href="/">홈</a></li><li><a href="/guides/">사용법</a></li><li><a href="/tools/higgsfield/">힉스필드</a></li><li>힉스필드 API·MCP 사용법 — API 키 발급과 가격, 클로드·챗GPT 연결, CLI, 무엇을 써야 하나</li></ol>
+  </nav>
+
+  <header class="article-head">
+    <p class="eyebrow">힉스필드 · API · MCP · 클로드</p>
+    <h1>힉스필드 API·MCP 사용법 — API 키 발급과 가격, 클로드·챗GPT 연결, CLI, 무엇을 써야 하나</h1>
+    <p class="sub">API vs MCP 차이, API 키 발급·가격·SDK, 클로드·챗GPT 연결, CLI, 크레딧, 오류 해결.</p>
+    <div class="byline"><span>AI위키 에디터</span><span>2026.12.01 업데이트</span><span>읽는 시간 8분</span></div>
+  </header>
+
+  <div class="article-layout">
+  <article class="article-body">
+    <div class="quick"><strong>검색하신 답부터</strong><div class="qa"><p class="q">API와 MCP, 저는 뭘 써야 하나요?</p><p class="a">클로드나 챗GPT에 말로 시켜서 영상을 만들고 싶다면 MCP입니다. 내 앱·웹사이트·자동화 프로그램에 영상 생성을 넣고 싶다면 API입니다.</p></div><div class="qa"><p class="q">클로드에 힉스필드를 연결하려면?</p><p class="a">힉스필드 유료 구독이 있으면 3분이면 됩니다.</p><ol><li>클로드 설정 → 커넥터(Connectors) → 추가 → 사용자 지정 커넥터 추가</li><li>이름은 Higgsfield, 주소는 https://mcp.higgsfield.ai/mcp 입력 후 연결</li><li>힉스필드 계정으로 로그인해 허용</li><li>새 대화에서 + → 커넥터에서 Higgsfield를 켜고 요청</li></ol></div><a class="btn btn-primary" href="/go/higgsfield/" rel="sponsored noopener" target="_blank">힉스필드 구독하고 MCP 연결하기</a><p class="fine">제휴 링크입니다. 가격은 같습니다.</p></div>
+    <div class="summary">
+      <strong>30초 요약</strong>
+      <ul><li>힉스필드 MCP는 구독자가 클로드·챗GPT 대화창에서 힉스필드로 영상·이미지를 만드는 연결 기능입니다. API 키 없이 로그인만 하면 되고, 구독 크레딧이 차감됩니다.</li><li>힉스필드 API는 개발자가 자기 서비스에 생성 기능을 붙이는 용도입니다. 구독과 별도로 달러 잔액을 충전해 쓰는 종량제입니다.</li><li>코딩 없이 대화로 만들고 싶다면 MCP, 앱·자동화에 넣으려면 API, 화면을 보며 다듬으려면 웹사이트가 맞습니다.</li><li>클로드 코드·커서처럼 개발 도구에서는 공식 CLI를 권장합니다. CLI도 MCP와 같은 계정·크레딧을 씁니다.</li></ul>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <strong>목차</strong>
+      <ol><li><a href="#compare">API vs MCP vs 웹사이트, 무엇이 다른가</a></li><li><a href="#mcp">힉스필드 MCP 연결하는 법 (클로드·챗GPT)</a></li><li><a href="#cli">클로드 코드·커서에서는 CLI</a></li><li><a href="#api-key">힉스필드 API 키 발급</a></li><li><a href="#api-price">힉스필드 API 가격</a></li><li><a href="#sdk">파이썬·자바스크립트로 호출하기</a></li><li><a href="#errors">자주 나는 MCP·API 오류</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol>
+    </nav>
+
+    <h2 id="compare">API vs MCP vs 웹사이트, 무엇이 다른가</h2><div class="table-wrap"><table><thead><tr><th>구분</th><th>MCP · CLI</th><th>API</th><th>웹사이트</th></tr></thead><tbody><tr><td><strong>누구에게</strong></td><td>클로드·챗GPT·커서로 대화하며 만들고 싶은 구독자</td><td>자기 서비스·자동화에 생성을 넣는 개발자</td><td>화면을 보며 직접 다듬는 사람</td></tr><tr><td><strong>필요한 것</strong></td><td>힉스필드 유료 구독</td><td>API 콘솔 가입 + 결제 수단 + 잔액 충전 (구독 불필요)</td><td>힉스필드 계정</td></tr><tr><td><strong>과금</strong></td><td>구독 크레딧 차감</td><td>달러 잔액에서 종량제 차감</td><td>구독 크레딧 (무제한 모델은 차감 없음)</td></tr><tr><td><strong>무제한 모델</strong></td><td>적용 안 됨</td><td>적용 안 됨</td><td>적용됨 (플랜에 포함된 경우)</td></tr><tr><td><strong>인증</strong></td><td>힉스필드 로그인(OAuth), 키 없음</td><td>API 키 (키 ID + 시크릿)</td><td>로그인</td></tr></tbody></table></div><p style="margin-top:16px">가장 많이 헷갈리는 점은 과금입니다. 구독 플랜 크레딧은 API에 쓸 수 없고, API 잔액도 웹사이트·MCP에 쓸 수 없습니다. 플랜을 올려도 API 단가는 바뀌지 않습니다.</p><h2 id="mcp">힉스필드 MCP 연결하는 법 (클로드·챗GPT)</h2><p>MCP는 AI 에이전트가 외부 서비스를 쓰게 해 주는 표준 연결 방식입니다. 힉스필드 MCP를 연결하면 클로드에게 &#x27;이 사진으로 5초 영상 만들어 줘&#x27;라고 말하는 것만으로 힉스필드 모델이 돌아갑니다. 2026년 6월부터는 오디오 생성도 됩니다.</p><ol class="steps"><li><strong>클로드 (웹·데스크톱)</strong><span>설정(또는 Customize) → 커넥터 → + 추가 → 사용자 지정 커넥터 추가. 이름 Higgsfield, 주소 https://mcp.higgsfield.ai/mcp 입력 → 연결 → 힉스필드 로그인. 대화마다 + → 커넥터에서 켭니다. 클로드 무료 플랜도 사용자 지정 커넥터 1개는 추가할 수 있습니다.</span></li><li><strong>챗GPT</strong><span>챗GPT 플러그인 디렉터리에서 Higgsfield를 찾아 추가합니다. 챗GPT에서는 오디오 생성이 되지 않습니다.</span></li><li><strong>커서(Cursor)</strong><span>Customize → Marketplace에서 Higgsfield를 추가합니다.</span></li><li><strong>팀 플랜</strong><span>클로드 팀 플랜에서는 소유자(Owner)가 조직 설정에서 커넥터를 추가해야 합니다.</span></li></ol><ul><li><strong>공식 주소는 하나</strong>: mcp.higgsfield.ai/mcp 외의 주소로 된 &#x27;힉스필드 커넥터&#x27;는 공식이 아닙니다.</li><li><strong>크레딧</strong>: MCP로 만든 생성은 무제한 플랜이어도 항상 구독 크레딧이 차감됩니다. 무제한 모델과 무료 생성은 MCP·CLI·캔버스·슈퍼컴퓨터에서 적용되지 않습니다.</li><li><strong>3일 무료 체험</strong>: 신규 대상자에게 MCP 3일 무료 체험이 열려 있습니다. 카드 등록이 필요하고 해지하지 않으면 유료로 자동 갱신됩니다. 체험 조건과 해지 시점은 힉스필드 무제한 글에 정리했습니다.</li></ul><div class="cta-box"><h3>MCP는 유료 구독이 있어야 연결됩니다</h3><p>클로드로 힉스필드를 쓰려면 먼저 힉스필드 구독이 필요합니다. 할인 링크로 플랜을 시작한 뒤 커넥터를 연결하세요.</p><a class="btn btn-primary" href="/go/higgsfield/" rel="sponsored noopener" target="_blank">힉스필드 구독 시작하기</a><p class="fine">제휴 링크입니다. 구매 시 AI위키에 수수료가 지급되며 가격은 동일합니다.<br>AI위키는 툴을 소개하는 정보 사이트이며 판매자·운영사가 아닙니다. 결제·환불·구독은 각 툴의 공식 채널에서 진행됩니다.</p></div><h2 id="cli">클로드 코드·커서에서는 CLI</h2><p>클로드 코드, 커서, 코덱스처럼 터미널 기반 도구에서는 힉스필드 공식 CLI를 권장합니다. MCP와 같은 계정과 크레딧을 쓰고, 무제한 모델은 적용되지 않습니다.</p><ol class="steps"><li><strong>설치</strong><span>npm i -g @higgsfield/cli</span></li><li><strong>로그인</strong><span>higgsfield auth login (로그인이 풀리면 다시 실행)</span></li><li><strong>스킬 추가</strong><span>npx skills add higgsfield-ai/skills — 생성, 소울, 제품 촬영 같은 스킬이 들어 있습니다.</span></li></ol><h2 id="api-key">힉스필드 API 키 발급</h2><p>힉스필드 API는 2026년 9월에 나온 개발자용 상품입니다. 키 하나로 50개 이상의 이미지·영상 모델을 부를 수 있습니다. 키는 힉스필드 웹사이트가 아니라 개발자 콘솔(Open Higgsfield)에서 만듭니다.</p><ol class="steps"><li><strong>콘솔 가입</strong><span>API 콘솔에 가입하고 개인·회사 용도를 고릅니다.</span></li><li><strong>결제 수단 등록·충전</strong><span>카드를 등록하고 잔액을 충전합니다. 최소 충전액은 $5입니다.</span></li><li><strong>API 키 만들기</strong><span>키 ID와 시크릿이 한 번만 표시됩니다. 다시 볼 수 없으니 바로 안전한 곳에 저장하세요.</span></li><li><strong>인증 헤더</strong><span>Authorization: Key 키ID:시크릿 형식입니다. Bearer 형식이 아니니 주의하세요.</span></li></ol><p style="margin-top:16px">키를 만들면 동시 요청 20개까지 쓸 수 있습니다. 한도를 넘는 요청은 대기열에서 기다리고, 대기열이 꽉 차면 429 오류(account_queue_full)가 납니다. 이때는 요금이 나가지 않습니다.</p><h2 id="api-price">힉스필드 API 가격</h2><p>API는 충전한 달러 잔액에서 쓴 만큼 빠지는 종량제입니다. 영상은 초당, 이미지는 장당 가격이 매겨집니다. 실패하거나 NSFW로 막힌 요청은 자동으로 환불됩니다.</p><ul><li><strong>미리 계산</strong>: POST /estimate/{모델} 요청으로 실행 전에 달러 가격을 확인할 수 있습니다.</li><li><strong>잔액 유효기간</strong>: 충전한 잔액은 1년 뒤 소멸합니다.</li><li><strong>결과물 보관</strong>: API로 만든 결과물은 7일간 보관되니 바로 내려받아 저장하세요.</li><li><strong>구독과 비교</strong>: 영상 몇 편을 가끔 만드는 정도라면 웹 구독이 더 쌉니다. 무제한 모델과 크레딧 할인이 구독에만 있기 때문입니다.</li></ul><div class="table-wrap"><table><thead><tr><th>모델 (예시)</th><th>API 가격</th></tr></thead><tbody><tr><td><strong>Soul 2 (이미지)</strong></td><td>장당 $0.0032</td></tr><tr><td><strong>Kling 4.0 (영상)</strong></td><td>초당 $0.1257</td></tr><tr><td><strong>Seedance 2.5 (영상)</strong></td><td>초당 $0.1177</td></tr><tr><td><strong>MiniMax H3 Highspeed (영상)</strong></td><td>초당 $0.04</td></tr></tbody></table></div><p style="margin-top:16px">API 가격은 2026년 12월 1일 공식 API 페이지 기준입니다. 모델별 최신 단가는 공식 API 페이지에서 확인하세요. 웹 구독 요금은 힉스필드 요금제 글에 정리했습니다.</p><h2 id="sdk">파이썬·자바스크립트로 호출하기</h2><ul><li><strong>파이썬</strong>: pip install higgsfield-client 설치 후 환경 변수 HF_KEY에 &#x27;키ID:시크릿&#x27;을 넣고 호출합니다.</li><li><strong>자바스크립트</strong>: npm install @higgsfield/client. 키가 노출되지 않도록 서버 쪽에서만 씁니다.</li><li><strong>요청 흐름</strong>: 모델 주소로 POST(예: /higgsfield-ai/soul/v2/standard, 본문에 prompt) → request_id를 받음 → 상태 조회(GET /requests/{id}/status)나 웹훅으로 완료를 받음.</li><li><strong>중복 결제 방지</strong>: 요청 헤더에 Idempotency-Key를 넣으면 같은 요청이 두 번 과금되지 않습니다.</li></ul><p style="margin-top:16px">엔드포인트와 파라미터 이름은 버전마다 바뀔 수 있으니 공식 API 문서(docs.higgsfield.ai)를 기준으로 하세요.</p><h2 id="errors">자주 나는 MCP·API 오류</h2><div class="table-wrap"><table><thead><tr><th>오류·증상</th><th>해결</th></tr></thead><tbody><tr><td><strong>Authorization with the MCP server failed</strong></td><td>로그인 토큰 만료. 커넥터 연결을 끊었다가 다시 연결</td></tr><tr><td><strong>MCP HTTP exchange failed</strong></td><td>일시적 오류. 다시 시도, 계속되면 재연결</td></tr><tr><td><strong>연결됐는데 클로드가 힉스필드를 안 씀</strong></td><td>새 대화를 열고 &#x27;힉스필드로 만들어 줘&#x27;처럼 이름을 넣어 요청</td></tr><tr><td><strong>생성은 끝났다는데 결과가 안 보임</strong></td><td class="num">60초 정도 기다린 뒤 힉스필드 계정 관리 → 사용량에서 확인</td></tr><tr><td><strong>클로드 코드에서 인증 오류</strong></td><td>higgsfield auth login 다시 실행</td></tr><tr><td><strong>API 429 account_queue_full</strong></td><td>동시 요청 한도 초과. Retry-After 시간만큼 기다렸다 다시 요청</td></tr></tbody></table></div><p style="margin-top:16px">그 밖의 로그인·생성·다운로드 문제는 힉스필드 오류 해결 글에 정리했습니다.</p><div class="cta-box"><h3>대화로 영상을 만드는 가장 빠른 방법</h3><p>힉스필드 구독 하나로 웹, 클로드, 챗GPT, 커서에서 모두 생성할 수 있습니다. 플랜은 크레딧 사용량에 맞춰 고르세요.</p><a class="btn btn-primary" href="/go/higgsfield/" rel="sponsored noopener" target="_blank">힉스필드 할인가로 시작하기</a><p class="fine">제휴 링크입니다. 구매 시 AI위키에 수수료가 지급되며 가격은 동일합니다.<br>AI위키는 툴을 소개하는 정보 사이트이며 판매자·운영사가 아닙니다. 결제·환불·구독은 각 툴의 공식 채널에서 진행됩니다.</p></div><h2 id="sources">확인한 공식 문서</h2><p class="src-note">2026년 12월 1일에 확인했습니다. 공식 사이트 링크는 제휴 링크라 이 링크로 가입·결제하면 AI위키에 수수료가 지급됩니다. 가격은 같습니다.</p><ul class="sources"><li><a href="https://higgsfield.ai/creator-hub/help-center/integrations/what-is-the-higgsfield-api?fpr=korea" rel="sponsored noopener" target="_blank">도움말: 힉스필드 API란 ↗</a></li><li><a href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent?fpr=korea" rel="sponsored noopener" target="_blank">도움말: AI 에이전트(MCP) 연결 ↗</a></li><li><a href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-access-higgsfield-via-cli?fpr=korea" rel="sponsored noopener" target="_blank">도움말: CLI로 쓰기 ↗</a></li><li><a href="https://higgsfield.ai/higgsfield-api?fpr=korea" rel="sponsored noopener" target="_blank">힉스필드 API 페이지 (모델별 가격) ↗</a></li><li><a href="https://docs.higgsfield.ai/docs/authentication?fpr=korea" rel="sponsored noopener" target="_blank">API 문서: 인증 ↗</a></li><li><a href="https://docs.higgsfield.ai/docs/concepts/billing-and-retention?fpr=korea" rel="sponsored noopener" target="_blank">API 문서: 과금과 보관 ↗</a></li><li><a href="https://higgsfield.ai/mcp?fpr=korea" rel="sponsored noopener" target="_blank">힉스필드 MCP ↗</a></li></ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details><summary>힉스필드 API 키는 어디서 받나요?</summary><p>힉스필드 웹사이트가 아니라 개발자 콘솔(Open Higgsfield)에서 가입하고 잔액을 충전한 뒤 만듭니다. 키는 한 번만 표시되니 바로 저장하세요.</p></details><details><summary>힉스필드 구독 크레딧으로 API를 쓸 수 있나요?</summary><p>아닙니다. API는 구독과 별개인 달러 잔액 종량제입니다. 구독 크레딧은 웹사이트와 MCP·CLI에서만 씁니다.</p></details><details><summary>클로드로 힉스필드를 쓰면 무제한 모델이 되나요?</summary><p>안 됩니다. 무제한 모델과 무료 생성은 웹사이트에서만 적용되고, MCP·CLI로 만든 생성은 항상 크레딧이 차감됩니다.</p></details><details><summary>힉스필드 MCP는 무료인가요?</summary><p>연결 자체는 무료지만 힉스필드 유료 구독이 있어야 쓸 수 있습니다. 신규 대상자에게는 3일 무료 체험이 열려 있고, 해지하지 않으면 자동 갱신됩니다.</p></details><details><summary>API는 비싼가요?</summary><p>영상은 초당 약 $0.04~$0.13 수준(모델별)입니다. 가끔 만드는 개인이라면 웹 구독이 더 경제적이고, 대량 자동화나 서비스 연동이라면 API가 맞습니다.</p></details>
+
+    <section class="related">
+      <h2>이어서 읽기</h2>
+      <div class="grid"><a class="card" href="/guides/higgsfield-unlimited/"><h3>힉스필드 무제한 조건</h3><p>웹 전용, MCP 3일 체험 해지 시점</p></a><a class="card" href="/guides/higgsfield-pricing/"><h3>힉스필드 요금제·가격</h3><p>플랜별 크레딧 비교</p></a><a class="card" href="/guides/higgsfield-features/"><h3>힉스필드 기능 총정리</h3><p>시네마 스튜디오·팝콘·스픽</p></a><a class="card" href="/guides/higgsfield-error/"><h3>힉스필드 오류 해결</h3><p>로그인·생성·다운로드 문제</p></a></div>
+    </section>
+
+    <p class="disclosure">이 글은 AI위키 에디터가 직접 결제·테스트한 내용을 바탕으로 작성했습니다. 일부 링크는 제휴 링크이며 리뷰 내용에 영향을 주지 않습니다. 가격·기능은 2026년 12월 기준이며 변경될 수 있습니다.</p>
+  </article>
+  <aside class="article-side" aria-label="사이드바">
+    <div class="side-sticky">
+      <div class="side-card">
+        <div class="side-top"><span class="logo" style="background:#1d1d1f">H</span><div><strong><a href="/tools/higgsfield/">힉스필드</a></strong><span class="cat">영상 생성·멀티 모델 스위트</span></div></div>
+        <dl class="side-facts"><div><dt>평점</dt><dd><b>4.4</b>/5</dd></div><div><dt>무료 플랜</dt><dd>있음</dd></div><div><dt>시작 요금</dt><dd>무료 · 유료 월 $15~</dd></div></dl>
+        <span class="side-stamp">2026.10.30 요금 확인</span>
+        
+        <a class="btn btn-primary side-cta" href="/go/higgsfield/" rel="sponsored noopener" target="_blank">힉스필드 할인가로 시작하기</a>
+        <p class="side-fine">제휴 링크 · 가격은 동일합니다</p>
+      </div>
+      <nav class="side-toc" aria-label="목차"><strong>목차</strong><ol><li><a href="#compare">API vs MCP vs 웹사이트, 무엇이 다른가</a></li><li><a href="#mcp">힉스필드 MCP 연결하는 법 (클로드·챗GPT)</a></li><li><a href="#cli">클로드 코드·커서에서는 CLI</a></li><li><a href="#api-key">힉스필드 API 키 발급</a></li><li><a href="#api-price">힉스필드 API 가격</a></li><li><a href="#sdk">파이썬·자바스크립트로 호출하기</a></li><li><a href="#errors">자주 나는 MCP·API 오류</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
+    </div>
+  </aside>
+  <div class="mobile-cta"><div><strong>힉스필드</strong><span>무료 · 유료 월 $15~</span></div><a class="btn btn-primary" href="/go/higgsfield/" rel="sponsored noopener" target="_blank">공식 사이트</a></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal">
+      <span>© 2026 AI위키. 일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+      <span><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/disclosure/">제휴 고지</a> · <a href="/en/" hreflang="en" lang="en">English</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.side-toc a[href^="#"]'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var heads=[].slice.call(document.querySelectorAll('.article-body h2[id]')).filter(function(h){return map[h.id];});
+function set(id){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)set(x.target.id);});},{rootMargin:'-64px 0px -70% 0px',threshold:0});
+heads.forEach(function(h){io.observe(h);});})();
+</script>
+
+</body>
+</html>
