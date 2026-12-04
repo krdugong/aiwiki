@@ -330,3 +330,4 @@ details p { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
 .trio div:nth-child(1) b::before { content: "1 "; color: var(--accent); }
 .trio div:nth-child(2) b::before { content: "2 "; color: var(--accent); }
 .trio div:nth-child(3) b::before { content: "3 "; color: var(--accent); }
+.ad-notice { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 13px; line-height: 1.6; }
