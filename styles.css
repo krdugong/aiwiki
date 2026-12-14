@@ -331,3 +331,17 @@ details p { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
 .trio div:nth-child(2) b::before { content: "2 "; color: var(--accent); }
 .trio div:nth-child(3) b::before { content: "3 "; color: var(--accent); }
 .ad-notice { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+/* 브라우저 안에서 바로 쓰는 미니 도구 (읽어 주기·음성 변조) */
+.tool-box { border: 2px solid var(--accent); border-radius: 20px; padding: 22px 24px; margin: 8px 0 24px; background: var(--card, #fff); }
+.tool-box textarea { width: 100%; min-height: 140px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; line-height: 1.6; background: var(--bg, #fff); color: inherit; resize: vertical; box-sizing: border-box; }
+.tool-box .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.tool-box select, .tool-box input[type=range] { font: inherit; font-size: 15px; }
+.tool-box select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg, #fff); color: inherit; max-width: 100%; }
+.tool-box .chip { border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+.tool-box .chip.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.tool-box .btn { cursor: pointer; border: 0; }
+.tool-box .msg { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.tool-box audio { width: 100%; margin-top: 12px; }
+.top-tool h2 { font-size: 22px; margin-top: 0; }
+.top-tool > p { font-size: 15px; }
