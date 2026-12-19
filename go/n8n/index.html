@@ -5,7 +5,8 @@
 var t="https://n8n.io/";
 try{var r=new URL(document.referrer);if(/(^|\.)aiwiki\.kr$/.test(r.hostname)){var u=new URL(t);var sid=(r.pathname.replace(/^\/|\/$/g,"").replace(/\//g,"-")||"home").slice(0,60);
 if(u.hostname==="try.elevenlabs.io"){u.searchParams.set("sid1",sid);t=u.toString();}}}catch(x){}
-/* FirstPromoter(피쉬오디오·힉스필드) 링크는 대시보드에 등록한 서브 ID(link_template의 fp_sid)를 그대로 쓴다 */
+/* 피쉬오디오 FirstPromoter는 대시보드에 등록한 서브 ID만 쓴다. 힉스필드는 등록 기능이 없어 글·위치별 코드(?s=)를 fp_sid로 넘긴다(2026-12-19) */
+try{var q=new URLSearchParams(location.search).get("s");if(q&&/^[a-z0-9-]{1,60}$/.test(q)){var v=new URL(t);if(/(^|\.)higgsfield\.ai$/.test(v.hostname)){v.searchParams.set("fp_sid",q);t=v.toString();}}}catch(x){}
 var gone=false;function go(){if(!gone){gone=true;location.replace(t);}}
 if(window.gtag){gtag("event","affiliate_redirect",{tool:"n8n",from_page:(function(){try{return new URL(document.referrer).pathname}catch(x){return ""}})(),event_callback:go});}
 setTimeout(go,700);</script></head>
